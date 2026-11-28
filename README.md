@@ -21,6 +21,11 @@ API keys for OCR.
 - **Add a recipe by hand** — skip the photo and just type it in.
 - **Browse** — recipes are listed per group and can be filtered by cook.
 - **Edit / delete** any recipe.
+- **Cookbook tab** — a separate tab with the 20-meal *Restaurant-Style Home
+  Cooking* book plus a shrimp ceviche (from `cookbook.json`, not Firebase).
+- **Cook mode** — on any recipe: tap ingredients/steps to check them off (saved
+  on that phone), tap any "⏱ 15–20 minutes" to start a timer (several can run
+  at once), and the screen stays awake while a recipe is open.
 
 Everything is live-synced, so when one person adds a recipe it shows up on
 everyone else's phone.
@@ -135,6 +140,7 @@ nothing to clean up and the free tier goes a long way.
 | `recipes/index.html` | The entire app (UI, Firebase sync, Tesseract.js OCR).          |
 | `index.html` | Launcher page: links to Recipe Box and the Hockey Dashboard. |
 | `hockey/` | Hockey Dashboard (placeholder; see ~/Documents/hockeyDashboard). |
+| `recipes/cookbook.json` | The cookbook meals (ingredients, shopping list, steps). |
 | `.nojekyll`  | Tells GitHub Pages to serve the HTML as-is (no Jekyll).        |
 | `package.json` | Just a name + a `start` script for local serving.            |
 

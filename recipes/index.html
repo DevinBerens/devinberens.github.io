@@ -699,6 +699,233 @@
       .import-foot .btn {
         flex: 1;
       }
+
+      /* ── HOME TABS (Family / Cookbook) ── */
+      .tabs {
+        display: flex;
+        gap: 4px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 4px;
+        margin-bottom: 6px;
+      }
+      .tab {
+        flex: 1;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-weight: 700;
+        padding: 10px;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      .tab.on {
+        background: var(--accent);
+        color: #1a1206;
+      }
+      .intro-box {
+        margin-bottom: 14px;
+      }
+      .intro-box summary {
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .intro-box h4 {
+        font-size: 13px;
+        color: var(--accent2);
+        margin: 14px 0 4px;
+      }
+      .intro-box p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+
+      /* ── COOK MODE: checklists, steps, timers ── */
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .pill {
+        background: var(--surface2);
+        border-radius: 20px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .sub-head {
+        font-size: 14px;
+        font-weight: 800;
+        color: var(--accent2);
+        margin: 14px 0 6px;
+      }
+      .sub-head:first-child {
+        margin-top: 0;
+      }
+      [data-ck] {
+        cursor: pointer;
+      }
+      .ck {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        padding: 8px 0;
+        font-size: 16px;
+        line-height: 1.45;
+        border-bottom: 1px solid var(--border);
+      }
+      .ck::before {
+        content: "";
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        margin-top: 1px;
+        border-radius: 6px;
+        border: 2px solid var(--muted);
+      }
+      .ck.done {
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+      .ck.done::before {
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .step {
+        display: flex;
+        gap: 12px;
+        padding: 14px;
+        margin-bottom: 10px;
+        border-radius: 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      .step .num {
+        flex-shrink: 0;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--surface2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 14px;
+      }
+      .step.current {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 1px var(--accent);
+      }
+      .step.current .num {
+        background: var(--accent);
+        color: #1a1206;
+      }
+      .step.done {
+        opacity: 0.45;
+      }
+      .step.done .num {
+        background: var(--green);
+        color: #fff;
+      }
+      .line {
+        padding: 3px 0;
+        white-space: pre-wrap;
+      }
+      .rb-list li.done,
+      .rb-steps li.done {
+        opacity: 0.45;
+        text-decoration: line-through;
+      }
+      .line.done {
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+      .tchip {
+        display: inline-block;
+        background: rgba(255, 138, 76, 0.15);
+        color: var(--accent);
+        border: 1px solid rgba(255, 138, 76, 0.4);
+        border-radius: 8px;
+        padding: 1px 7px;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .shop-box {
+        margin: 14px 0;
+      }
+      .shop-box summary {
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .timers {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 10px);
+        background: rgba(14, 12, 9, 0.95);
+        border-top: 1px solid var(--border);
+      }
+      .timers:empty {
+        display: none;
+      }
+      .timer {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--surface2);
+        border-radius: 12px;
+        padding: 10px 12px;
+      }
+      .timer .t-label {
+        flex: 1;
+        min-width: 0;
+        font-size: 13px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .timer .t-left {
+        font-size: 20px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .timer button {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 20px;
+        cursor: pointer;
+        padding: 0 4px;
+      }
+      .timer.ring {
+        background: var(--accent);
+        color: #1a1206;
+        animation: ring 0.6s ease-in-out infinite alternate;
+      }
+      .timer.ring .t-label,
+      .timer.ring button {
+        color: #1a1206;
+      }
+      @keyframes ring {
+        to {
+          opacity: 0.6;
+        }
+      }
     </style>
     <!-- Cropper.js — lets you box in a single recipe before OCR -->
     <link
@@ -745,6 +972,29 @@
 
       <!-- SCREEN: GROUPS -->
       <div class="screen active" id="screen-groups">
+        <div class="tabs">
+          <button class="tab on" data-tab="family">👨‍🍳 Family</button>
+          <button class="tab" data-tab="cookbook">📕 Cookbook</button>
+        </div>
+
+        <div id="tab-cookbook" style="display: none">
+          <div class="section-label" id="cb-name">Cookbook</div>
+          <details class="card intro-box" id="cb-intro"></details>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input
+              class="input search-input"
+              id="cb-search"
+              type="search"
+              placeholder="Search meals or ingredients…"
+              autocomplete="off"
+            />
+          </div>
+          <div id="cb-list"></div>
+          <div class="fab-space"></div>
+        </div>
+
+        <div id="tab-family">
         <div class="section-label">Your Groups</div>
         <div id="groups-list"></div>
         <div class="fab-space"></div>
@@ -761,6 +1011,24 @@
           </div>
           <p class="hint">A group is just a shared collection of cooks and their recipes — no accounts needed.</p>
         </div>
+        </div>
+      </div>
+
+      <!-- SCREEN: COOKBOOK RECIPE (cook mode) -->
+      <div class="screen" id="screen-cb">
+        <div class="recipe-title" id="cb-title"></div>
+        <div class="hint" id="cb-sub" style="font-size: 14px; margin-bottom: 12px"></div>
+        <div class="meta" id="cb-meta"></div>
+        <div class="section-label">Ingredients · tap to check off</div>
+        <div class="card" id="cb-ingredients"></div>
+        <details class="card shop-box">
+          <summary>🛒 Shopping list</summary>
+          <div id="cb-shopping" style="margin-top: 10px"></div>
+        </details>
+        <div class="section-label">Steps · tap when done · tap ⏱ for a timer</div>
+        <div id="cb-steps"></div>
+        <button class="btn btn-ghost" id="cb-reset">Start over (clear checkmarks)</button>
+        <div class="fab-space"></div>
       </div>
 
       <!-- SCREEN: GROUP DETAIL -->
@@ -889,6 +1157,7 @@
       <div class="screen" id="screen-recipe">
         <div class="recipe-title" id="detail-title">—</div>
         <div class="recipe-by" id="detail-author">—</div>
+        <div class="hint" style="margin: -8px 0 10px">Tap a line to cross it off · tap ⏱ for a timer</div>
         <div class="recipe-body" id="detail-body">—</div>
         <button
           class="btn btn-secondary"
@@ -904,6 +1173,9 @@
         <div class="fab-space"></div>
       </div>
     </div>
+
+    <!-- Running kitchen timers (shared across screens) -->
+    <div class="timers" id="timers"></div>
 
     <!-- Crop overlay: pick the single recipe to read -->
     <div class="crop-modal" id="crop-modal">
@@ -985,10 +1257,27 @@
       };
 
       // Bump this on each deploy so you can tell when the new build is live.
-      const BUILD = "2026-11-18 08:05 CST";
+      const BUILD = "2026-11-27 21:13 CST";
 
       const $ = (id) => document.getElementById(id);
       $("build-stamp").textContent = "Updated " + BUILD;
+
+      // Per-phone memory (checkmarks, last tab). Private mode can throw — then
+      // it just doesn't remember.
+      const store = {
+        get(k) {
+          try {
+            return JSON.parse(localStorage.getItem(k));
+          } catch {
+            return null;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+          } catch {}
+        },
+      };
 
       // ── Bail to setup screen if not configured ─────────────────────────────
       if (FIREBASE_CONFIG.projectId === "PASTE_PROJECT_ID") {
@@ -1021,6 +1310,7 @@
         group: { el: "screen-group", back: true },
         add: { el: "screen-add", back: true },
         recipe: { el: "screen-recipe", back: true },
+        cb: { el: "screen-cb", back: true },
       };
       let current = "groups";
 
@@ -1042,12 +1332,18 @@
             : "Add recipe";
         } else if (screen === "recipe") {
           $("header-title").textContent = "Recipe";
+        } else if (screen === "cb") {
+          $("header-title").textContent = "Cookbook";
         }
+        // Keep the screen on while a recipe is open, so it doesn't lock mid-cook.
+        setWakeLock(screen === "recipe" || screen === "cb");
         window.scrollTo(0, 0);
       }
 
       $("back-btn").addEventListener("click", () => {
-        if (current === "group") {
+        if (current === "cb") {
+          go("groups");
+        } else if (current === "group") {
           teardownGroup();
           go("groups");
         } else if (current === "add" || current === "recipe") {
@@ -1680,7 +1976,7 @@
         state.viewingRecipe = r;
         $("detail-title").textContent = r.title || "Untitled recipe";
         $("detail-author").textContent = "by " + (r.author || "Unknown");
-        renderRecipeBody(r.content || "");
+        renderRecipeBody(r.content || "", "fam:" + r.id, r.title || "Recipe");
         updateCopyShopping(r.content || "");
         go("recipe");
       }
@@ -1713,13 +2009,22 @@
       //  Parsing lives in recipe-parser.js. Recipes are still one text string,
       //  so older free-text recipes show exactly as before.
       // ════════════════════════════════════════════════════════════════════════
-      function renderRecipeBody(content) {
+      function renderRecipeBody(content, key, label) {
         const body = $("detail-body");
         const { structured, blocks } = parseContent(content);
         body.classList.toggle("structured", structured);
         body.textContent = "";
         if (!structured) {
-          body.textContent = content;
+          // free-text recipe: one tappable line per row
+          body.innerHTML = content
+            .split("\n")
+            .map((l, i) =>
+              l.trim()
+                ? `<div class="line" data-ck="${key}|${i}">${withTimers(esc(l), label)}</div>`
+                : `<div class="line"> </div>`
+            )
+            .join("");
+          applyChecks(body);
           return;
         }
         const meta = blocks.filter((b) => b.type === "meta");
@@ -1735,6 +2040,7 @@
         }
         let list = null;
         let listKind = null;
+        let n = 0;
         for (const b of blocks) {
           if (b.type === "meta") continue;
           if (b.type === "item" || b.type === "step") {
@@ -1746,14 +2052,13 @@
               listKind = kind;
             }
             const li = document.createElement("li");
+            li.dataset.ck = `${key}|b${n++}`;
             // Bold a short lead-in sentence ("Start the potatoes.") on steps.
             const m =
               b.type === "step" && /^(.{1,60}?\.)\s+(\S[\s\S]*)$/.exec(b.text);
             if (m && m[1].split(/\s+/).length <= 6) {
-              const lead = document.createElement("b");
-              lead.textContent = m[1];
-              li.append(lead, " " + m[2]);
-            } else li.textContent = b.text;
+              li.innerHTML = `<b>${esc(m[1])}</b> ${withTimers(esc(m[2]), label)}`;
+            } else li.innerHTML = withTimers(esc(b.text), label);
             list.append(li);
           } else {
             list = null;
@@ -1769,6 +2074,7 @@
             body.append(el);
           }
         }
+        applyChecks(body);
       }
 
       function updateCopyShopping(content) {
@@ -2043,6 +2349,265 @@
         const r = result.recipes[0];
         $("recipe-content").value = r.content;
         if (!$("recipe-title").value.trim()) $("recipe-title").value = r.title;
+      });
+
+      // ════════════════════════════════════════════════════════════════════════
+      //  COOKBOOK (static, from cookbook.json — not stored in Firebase)
+      // ════════════════════════════════════════════════════════════════════════
+      let cookbook = null;
+      let cbSearch = "";
+
+      function setTab(tab) {
+        document
+          .querySelectorAll(".tab")
+          .forEach((t) => t.classList.toggle("on", t.dataset.tab === tab));
+        $("tab-family").style.display = tab === "family" ? "" : "none";
+        $("tab-cookbook").style.display = tab === "cookbook" ? "" : "none";
+        store.set("tab", tab);
+      }
+      document
+        .querySelectorAll(".tab")
+        .forEach((t) => t.addEventListener("click", () => setTab(t.dataset.tab)));
+      setTab(store.get("tab") || "family");
+
+      fetch("cookbook.json")
+        .then((r) => r.json())
+        .then((data) => {
+          cookbook = data;
+          $("cb-name").textContent = data.title;
+          $("cb-intro").innerHTML =
+            `<summary>📖 Read first: temps &amp; safety</summary>` +
+            data.intro
+              .map((s) => `<h4>${esc(s.h)}</h4><p>${esc(s.p)}</p>`)
+              .join("");
+          renderCookbook();
+        })
+        .catch((err) => {
+          console.error(err);
+          $("cb-list").innerHTML = `<div class="empty"><p>Couldn't load the cookbook.</p></div>`;
+        });
+
+      $("cb-search").addEventListener("input", (e) => {
+        cbSearch = e.target.value;
+        renderCookbook();
+      });
+
+      function renderCookbook() {
+        if (!cookbook) return;
+        const terms = cbSearch.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const list = cookbook.recipes.filter((r) => {
+          const hay = [
+            r.title,
+            r.subtitle,
+            ...r.ingredients.flatMap((c) => c.items),
+          ]
+            .join(" ")
+            .toLowerCase();
+          return terms.every((t) => hay.includes(t));
+        });
+        $("cb-list").innerHTML = list.length
+          ? list
+              .map(
+                (r) => `<div class="list-row" data-cb="${r.id}">
+              <div class="row-emoji" style="font-size:15px;font-weight:800">${r.id}</div>
+              <div class="row-info">
+                <div class="row-title" style="white-space:normal">${esc(r.title)}</div>
+                <div class="row-sub">⏱ ${esc(r.time)} · serves ${esc(r.servings)}</div>
+              </div>
+              <div class="row-chev">›</div>
+            </div>`
+              )
+              .join("")
+          : `<div class="empty"><div class="icon">🔍</div><p>No matching meals.</p></div>`;
+        $("cb-list")
+          .querySelectorAll("[data-cb]")
+          .forEach((row) =>
+            row.addEventListener("click", () => openCb(+row.dataset.cb))
+          );
+      }
+
+      function openCb(id) {
+        const r = cookbook.recipes.find((x) => x.id === id);
+        if (!r) return;
+        const key = "cb:" + id;
+        $("cb-title").textContent = r.title;
+        $("cb-sub").textContent = r.subtitle;
+        $("cb-meta").innerHTML =
+          `<span class="pill">⏱ ${esc(r.time)}</span>` +
+          `<span class="pill">🍽 Serves ${esc(r.servings)}</span>` +
+          `<span class="pill">${r.steps.length} steps</span>`;
+        $("cb-ingredients").innerHTML = r.ingredients
+          .map(
+            (c, ci) =>
+              `<div class="sub-head">${esc(c.name)}</div>` +
+              c.items
+                .map(
+                  (it, ii) =>
+                    `<div class="ck" data-ck="${key}|i${ci}.${ii}">${esc(it)}</div>`
+                )
+                .join("")
+          )
+          .join("");
+        $("cb-shopping").innerHTML = r.shopping
+          .map(
+            (s, si) =>
+              `<div class="sub-head">${esc(s.cat)}</div>` +
+              s.items
+                .map(
+                  (it, ii) =>
+                    `<div class="ck" data-ck="${key}|s${si}.${ii}">${esc(it)}</div>`
+                )
+                .join("")
+          )
+          .join("");
+        $("cb-steps").innerHTML = r.steps
+          .map(
+            (s, i) =>
+              `<div class="step" data-ck="${key}|t${i}"><div class="num">${i + 1}</div>` +
+              `<div>${withTimers(esc(s), `${r.title} · step ${i + 1}`)}</div></div>`
+          )
+          .join("");
+        $("cb-reset").onclick = () => {
+          if (!confirm("Clear all checkmarks for this meal?")) return;
+          store.set(key, []);
+          applyChecks($("screen-cb"));
+        };
+        applyChecks($("screen-cb"));
+        go("cb");
+      }
+
+      // ════════════════════════════════════════════════════════════════════════
+      //  CHECK-OFFS — tap any [data-ck] row to toggle it. Saved per phone
+      //  (localStorage) so a refresh mid-cook keeps your place.
+      //  data-ck = "<recipeKey>|<itemKey>"
+      // ════════════════════════════════════════════════════════════════════════
+      function applyChecks(root) {
+        const cache = {};
+        root.querySelectorAll("[data-ck]").forEach((el) => {
+          const [rk, ik] = el.dataset.ck.split("|");
+          cache[rk] ??= new Set(store.get(rk) || []);
+          el.classList.toggle("done", cache[rk].has(ik));
+          el.classList.remove("current");
+        });
+        // highlight the first unfinished step so you can glance at the stove
+        root.querySelector(".step:not(.done)")?.classList.add("current");
+      }
+
+      document.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-timer]");
+        if (t) {
+          startTimer(+t.dataset.timer, t.dataset.label);
+          return;
+        }
+        const row = e.target.closest("[data-ck]");
+        if (!row) return;
+        const [rk, ik] = row.dataset.ck.split("|");
+        const done = new Set(store.get(rk) || []);
+        done.has(ik) ? done.delete(ik) : done.add(ik);
+        store.set(rk, [...done]);
+        applyChecks(row.closest(".screen"));
+      });
+
+      // ════════════════════════════════════════════════════════════════════════
+      //  TIMERS — any "15–20 minutes" / "2½–3 hours" in a recipe becomes a
+      //  tappable ⏱ chip. Timer runs for the low end of the range (check early;
+      //  you can always cook longer). Several can run at once.
+      // ════════════════════════════════════════════════════════════════════════
+      const DURATION =
+        /(\d+½?|½)(?:\s*[–-]\s*(\d+½?))?\s*(hours?|hrs?|minutes?|mins?)\b/gi;
+      const num = (s) => parseFloat(s.replace("½", ".5"));
+
+      function withTimers(html, label) {
+        return html.replace(DURATION, (m, a, b, unit) => {
+          const secs = Math.round(num(a) * (/^h/i.test(unit) ? 3600 : 60));
+          return `<button class="tchip" data-timer="${secs}" data-label="${esc(
+            label + " · " + m
+          )}">⏱ ${m}</button>`;
+        });
+      }
+
+      const timers = [];
+      let tick = null;
+      let audio = null;
+
+      function startTimer(secs, label) {
+        // create audio on a tap so iOS lets it play later
+        audio ??= new (window.AudioContext || window.webkitAudioContext)();
+        audio.resume();
+        timers.push({ id: Date.now() + Math.random(), label, end: Date.now() + secs * 1000 });
+        tick ??= setInterval(renderTimers, 1000);
+        renderTimers();
+      }
+
+      function beep() {
+        if (!audio) return;
+        for (let i = 0; i < 3; i++) {
+          const o = audio.createOscillator();
+          const g = audio.createGain();
+          o.frequency.value = 880;
+          o.connect(g).connect(audio.destination);
+          const t0 = audio.currentTime + i * 0.35;
+          g.gain.setValueAtTime(0.4, t0);
+          g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.3);
+          o.start(t0);
+          o.stop(t0 + 0.3);
+        }
+        navigator.vibrate?.([300, 150, 300]);
+      }
+
+      function renderTimers() {
+        const now = Date.now();
+        // ring every few seconds until dismissed
+        if (timers.some((t) => t.end <= now && (now - t.end) % 4000 < 1000)) beep();
+        $("timers").innerHTML = timers
+          .map((t) => {
+            const left = Math.max(0, Math.ceil((t.end - now) / 1000));
+            const h = Math.floor(left / 3600);
+            const m = Math.floor((left % 3600) / 60);
+            const s = String(left % 60).padStart(2, "0");
+            const txt = left ? (h ? `${h}:${String(m).padStart(2, "0")}:${s}` : `${m}:${s}`) : "Done!";
+            return `<div class="timer${left ? "" : " ring"}">
+              <div class="t-label">${esc(t.label)}</div>
+              <div class="t-left">${txt}</div>
+              <button data-stop="${t.id}" aria-label="Stop timer">×</button>
+            </div>`;
+          })
+          .join("");
+        document.body.style.paddingBottom = timers.length
+          ? `${$("timers").offsetHeight + 20}px`
+          : "";
+        if (!timers.length) {
+          clearInterval(tick);
+          tick = null;
+        }
+      }
+
+      $("timers").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-stop]");
+        if (!b) return;
+        timers.splice(timers.findIndex((t) => String(t.id) === b.dataset.stop), 1);
+        renderTimers();
+      });
+
+      // ── Screen wake lock (keeps the phone awake while cooking) ──────────────
+      let wakeLock = null;
+      let wantWake = false;
+      async function setWakeLock(on) {
+        wantWake = on;
+        try {
+          if (on && !wakeLock && "wakeLock" in navigator) {
+            wakeLock = await navigator.wakeLock.request("screen");
+            wakeLock.addEventListener("release", () => (wakeLock = null));
+          } else if (!on && wakeLock) {
+            await wakeLock.release();
+          }
+        } catch (err) {
+          console.warn("Wake lock unavailable:", err);
+        }
+      }
+      // the lock drops when you switch apps; grab it again on return
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible" && wantWake) setWakeLock(true);
       });
 
       // ── Util ──────────────────────────────────────────────────────────────────
