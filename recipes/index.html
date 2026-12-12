@@ -1032,6 +1032,10 @@
         <details class="card shop-box">
           <summary>🛒 Shopping list</summary>
           <div id="cb-shopping" style="margin-top: 10px"></div>
+          <button class="btn btn-secondary" id="cb-copy-shopping" style="margin-top: 10px">
+            🛒 Copy shopping list
+          </button>
+          <div class="hint">Check off what you already have; only the rest gets copied.</div>
         </details>
         <div class="section-label">Steps · tap when done · tap ⏱ for a timer</div>
         <div id="cb-steps"></div>
@@ -1265,7 +1269,7 @@
       };
 
       // Bump this on each deploy so you can tell when the new build is live.
-      const BUILD = "2026-12-12 15:10 CST";
+      const BUILD = "2026-12-12 15:12 CST";
 
       const $ = (id) => document.getElementById(id);
       $("build-stamp").textContent = "Updated " + BUILD;
@@ -2092,12 +2096,15 @@
         const items = shoppingItems(content);
         const btn = $("copy-shopping");
         btn.style.display = items.length ? "flex" : "none";
+        bindCopyList(btn, () => items);
+      }
+
+      // One item per line, no bullets or title, so pasting into a list app
+      // (Reminders, AnyList, etc.) makes one list item per line.
+      function bindCopyList(btn, getItems) {
         btn.textContent = "🛒 Copy shopping list";
         btn.onclick = async () => {
-          const title = state.viewingRecipe?.title;
-          const text =
-            (title ? "Shopping list — " + title + "\n" : "") +
-            items.map((i) => "• " + i).join("\n");
+          const text = getItems().join("\n");
           try {
             await navigator.clipboard.writeText(text);
             btn.textContent = "✓ Copied";
@@ -2478,6 +2485,12 @@
               `<div>${withTimers(esc(s), `${r.title} · step ${i + 1}`)}</div></div>`
           )
           .join("");
+        bindCopyList($("cb-copy-shopping"), () => {
+          const done = new Set(store.get(key) || []);
+          return r.shopping.flatMap((s, si) =>
+            s.items.filter((_, ii) => !done.has(`s${si}.${ii}`))
+          );
+        });
         $("cb-reset").onclick = () => {
           if (!confirm("Clear all checkmarks for this meal?")) return;
           store.set(key, []);
